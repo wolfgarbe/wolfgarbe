@@ -3,7 +3,7 @@
   <img alt="Wolf Garbe, founder of SeekStorm and FAROO. Advancing search: from novel algorithms, through hardware-level engineering, to systems in production. The graphic shows SeekStorm, SymSpell, PruningRadixTrie and FAROO as neighbors in a vector space, around the terms search, algorithms, architecture and speed." src="assets/banner-light.svg" width="100%">
 </picture>
 
-I work on what happens between a keystroke and a result: correcting the query, completing it, and finding the answer. My search engines began with Bingooo, a federated one, and FAROO, a peer-to-peer one. Today it is SeekStorm, an open-source search engine in Rust.
+I work on what happens between a keystroke and a result: correcting the query, completing it, and finding the answer. My search journey began with Bingooo, a federated search engine, and FAROO, a peer-to-peer one. Today it continues with SeekStorm, an open-source search engine in Rust.
 
 [SeekStorm](https://seekstorm.com) · [Blog](https://seekstorm.com/blog/) · [LinkedIn](https://www.linkedin.com/in/wolfgarbe/) · [Twitter](https://twitter.com/seekstorm) · [Bluesky](https://bsky.app/profile/wolfgarbe.bsky.social)
 
