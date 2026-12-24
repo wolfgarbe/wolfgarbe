@@ -56,7 +56,7 @@ I work on what happens between a keystroke and a result: correcting the query, c
 <a href="https://techcrunch.com/2007/09/17/techcrunch-40-session-1-search-discovery/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/faroo-dark.svg">
-    <img alt="FAROO, TechCrunch 40 Finalist, 1 of 40 chosen from over 700 applicants: a London-based, venture-backed, fully decentralized peer-to-peer web search engine. Crawling, indexing and ranking were distributed across its peers, reported at nearly 2 million in 2010. The illustration shows a query crossing a globe of peers." src="assets/faroo-light.svg" width="100%">
+    <img alt="FAROO (2007), TechCrunch 40 Finalist, 1 of 40 chosen from over 700 applicants: a London-based, venture-backed, fully decentralized peer-to-peer web search engine. Crawling, indexing and ranking were distributed across its 3 million peers. The illustration shows a query crossing a globe of peers." src="assets/faroo-light.svg" width="100%">
   </picture>
 </a>
 
@@ -74,4 +74,4 @@ I work on what happens between a keystroke and a result: correcting the query, c
   </picture>
 </a>
 
-<sub>Graphics drawn by <a href="scripts/render.py">scripts/render.py</a>. Sources: <a href="https://github.com/SeekStorm/SeekStorm#benchmarks">SeekStorm benchmarks</a>, <a href="https://github.com/wolfgarbe/SymSpell#performance-single-term">SymSpell performance</a>, <a href="https://seekstorm.com/blog/pruning-radix-trie/">PruningRadixTrie article</a>, <a href="https://seekstorm.com/blog/fast-word-segmentation-noisy-text/">word segmentation article</a>, <a href="https://thenextweb.com/news/p2p-search-is-here-but-who-will-use-it">FAROO in The Next Web, 2010</a>.</sub>
+<sub>Graphics drawn by <a href="scripts/render.py">scripts/render.py</a>. Sources: <a href="https://github.com/SeekStorm/SeekStorm#benchmarks">SeekStorm benchmarks</a>, <a href="https://github.com/wolfgarbe/SymSpell#performance-single-term">SymSpell performance</a>, <a href="https://seekstorm.com/blog/pruning-radix-trie/">PruningRadixTrie article</a>, <a href="https://seekstorm.com/blog/fast-word-segmentation-noisy-text/">word segmentation article</a>.</sub>

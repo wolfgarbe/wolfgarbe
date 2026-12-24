@@ -517,10 +517,10 @@ def segmentation(t):
 
 def faroo(t):
     h = 362
-    s, c = card(t, "red", h, "FAROO", "Peer-to-peer web search", "TechCrunch 40 Finalist",
+    s, c = card(t, "red", h, "FAROO", "Peer-to-peer web search · 2007", "TechCrunch 40 Finalist",
                 "A London-based, venture-backed web search engine with no data center. Crawling, indexing and "
                 "ranking all ran on the computers of its users, fully decentralized.",
-                [("~2M", "peers, as reported", "in 2010"), ("0", "central", "servers"),
+                [("3M", "peers in", "the network"), ("0", "central", "servers"),
                  ("1 of 40", "TechCrunch 40, from", "700+ applicants")],
                 ["P2P", "distributed index", "web crawler"],
                 "Every peer is the search engine", "illustration · one query crossing the network")
