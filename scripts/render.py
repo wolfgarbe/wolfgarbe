@@ -86,11 +86,14 @@ HEAD = Font("h", "Montserrat-Bold.ttf")
 
 DARK = dict(name="dark", bg="#0d1117", panel="#111922", line="#2b3440", soft="#1c2530", text="#eef3f8",
             mid="#a3afbc", low="#8593a1", dim="#3a4653",
-            blue="#3b9fe6", teal="#2bb3cc", orange="#f79b22", green="#93cf63", red="#f7615f")
+            blue="#3b9fe6", teal="#2bb3cc", orange="#f79b22", green="#93cf63", red="#f7615f",
+            violet="#a78bfa", gold="#e5c13a", slate="#9fb2c6")
 LIGHT = dict(name="light", bg="#ffffff", panel="#f5f8fb", line="#d3dce5", soft="#e6edf3", text="#14202c",
              mid="#4b5a69", low="#5f6e7d", dim="#b9c5d0",
-             blue="#0b72b5", teal="#0f7a91", orange="#b26000", green="#43801f", red="#cf3231")
-LOGO = dict(blue="#0d7fc2", teal="#29a9c4", green="#93cf63", orange="#f79b22", red="#f44747")
+             blue="#0b72b5", teal="#0f7a91", orange="#b26000", green="#43801f", red="#cf3231",
+             violet="#6d48d7", gold="#836700", slate="#4d6277")
+LOGO = dict(blue="#0d7fc2", teal="#29a9c4", green="#93cf63", orange="#f79b22", red="#f44747",
+            violet="#8b6cf0", gold="#e5c13a", slate="#8398ad")
 
 
 def r(v):
@@ -192,8 +195,9 @@ def card(t, hue, h, title, kicker, link, desc, stats, chips, ptitle, psub):
     for q in chips:
         cx += s.chip(q, cx, h - 46) + 7
     s.rect(PX, PY, PW, h - 40, 8, t["panel"], t["soft"])
-    s.text(SEMI, ptitle, PX + 20, PY + 30, 14, t["text"])
-    s.text(CODE, psub, PX + 20, PY + 49, 11.5, t["low"])
+    if ptitle:
+        s.text(SEMI, ptitle, PX + 20, PY + 30, 14, t["text"])
+        s.text(CODE, psub, PX + 20, PY + 49, 11.5, t["low"])
     return s, c
 
 
@@ -468,15 +472,56 @@ def trie(t):
     s.save("pruningradixtrie")
 
 
+# ------------------------------------------------------------------ WordSegmentationTM
+
+def segmentation(t):
+    h = 428
+    s, c = card(t, "violet", h, "WordSegmentationTM", "Word segmentation · C#", "wolfgarbe/WordSegmentationTM",
+                "Fast word segmentation of noisy text using a Triangular Matrix approach. For people in the West it "
+                "seems obvious that words are separated by spaces, while Chinese, Japanese, Korean, Thai and Javanese "
+                "are written without them. To index such text, we first need to segment it into words.",
+                [("O(n)", "linear", "runtime"), ("O(1)", "constant", "memory"),
+                 ("2×", "faster than", "dynamic programming")],
+                ["C#", "CJK", "noisy text", "OCR"],
+                "Every substring, one triangle", "row = first letter · column = last letter")
+    d = json.loads((DATA / "segmentation.json").read_text())  # looked up in SymSpell's 82,765-word dictionary
+    text, best = d["text"], {a: b for a, b in d["best"]}
+    n, u = len(text), 19.5
+    x0, y0 = PX + PW - 20 - n * u, PY + 64
+    hits = {tuple(x) for x in d["hits"]}
+    for i in range(n):
+        for j in range(i, n):
+            x, y = x0 + j * u, y0 + i * u
+            if j <= best.get(i, -1):
+                continue
+            hit = (i, j) in hits and j > i
+            s.rect(x + 1, y + 1, u - 2, u - 2, 2, c if hit else t["soft"], extra='opacity=".5"' if hit else "")
+            if i == j:
+                s.text(CODE, text[i], x + u / 2, y + 14, 12, t["low"], "m")
+    for a, b in best.items():
+        s.rect(x0 + a * u + 1, y0 + a * u + 1, (b - a + 1) * u - 2, u - 2, 3, LOGO["violet"])
+        for j in range(a, b + 1):
+            s.text(CODEB, text[j], x0 + j * u + u / 2, y0 + a * u + 14, 13, "#ffffff", "m")
+    lx = PX + 20
+    s.text(CODE, "16 letters", lx, h - 128, 12, t["mid"])
+    s.text(CODE, "32,768 splits", lx, h - 110, 12, t["mid"])
+    s.text(CODE, "1 pass", lx, h - 92, 12, t["mid"])
+    s.rect(lx, h - 72, 11, 11, 2, LOGO["violet"])
+    s.text(BODY, "best split", lx + 18, h - 62, 12, t["mid"])
+    s.rect(lx, h - 53, 11, 11, 2, c, extra='opacity=".5"')
+    s.text(BODY, "also a word", lx + 18, h - 43, 12, t["mid"])
+    s.save("wordsegmentationtm")
+
+
 # ------------------------------------------------------------------ FAROO
 
 def faroo(t):
     h = 362
-    s, c = card(t, "red", h, "FAROO", "Peer-to-peer web search", "seekstorm.com/about",
+    s, c = card(t, "red", h, "FAROO", "Peer-to-peer web search", "TechCrunch 40 Finalist",
                 "A London-based, venture-backed web search engine with no data center. Crawling, indexing and "
                 "ranking all ran on the computers of its users, fully decentralized.",
                 [("~2M", "peers, as reported", "in 2010"), ("0", "central", "servers"),
-                 ("3", "jobs shared: crawl,", "index, rank")],
+                 ("1 of 40", "TechCrunch 40, from", "700+ applicants")],
                 ["P2P", "distributed index", "web crawler"],
                 "Every peer is the search engine", "illustration · one query crossing the network")
     R, n, cx, cy = 122, 230, PX + PW / 2, PY + 189
@@ -536,9 +581,134 @@ def faroo(t):
     s.save("faroo")
 
 
+# ------------------------------------------------------------------ Bingooo
+
+def bingooo(t):
+    h = 384
+    s, c = card(t, "gold", h, "Bingooo", "Federated search · 2001", "Wirtschaftsinformatik 5/2001",
+                "A federated search engine that uses topic-focused agents to transform both the World Wide Web and "
+                "the deep web into a virtual database.",
+                [("2001", "paper", "published"), ("2", "layers: web", "and deep web"), ("1", "virtual", "database")],
+                ["federated search", "agents", "deep web"],
+                "The web, queried like a table", "illustration · example topics")
+    topics = ["books", "jobs", "news", "travel"]
+    x0, x1 = PX + 20, PX + PW - 20
+    ty, rh = PY + 66, 20
+    # the virtual database
+    s.rect(x0, ty, x1 - x0, rh * 5, 5, t["bg"], c, 'stroke-width="1.3"')
+    cols = [x0 + 12, x0 + 88, x0 + 228, x0 + 304]
+    for x, q in zip(cols, ("topic", "title", "date", "source")):
+        s.text(CODEB, q, x, ty + 14, 12, c)
+    for i, q in enumerate(topics):
+        y = ty + rh * (i + 1)
+        s.path(f"M{x0} {y}H{x1}", t["line"])
+        s.text(CODE, q, cols[0], y + 14, 12, t["text"])
+        for x, w in zip(cols[1:], ((112, 84, 100, 70)[i], 46, (44, 56, 38, 50)[i])):
+            s.rect(x, y + 7, w, 6, 3, t["dim"])
+    # agents, pages above the water line, databases below
+    ay, wy, dy, water = ty + 142, ty + 194, ty + 246, ty + 220
+    s.rect(PX + 1, water, PW - 2, h - 21 - water, 7, t["soft"], extra='opacity=".7"')
+    s.path(f"M{PX+1} {water}H{PX+PW-1}", t["dim"], 1, extra='stroke-dasharray="2 4"')
+    s.text(CODE, "web", x0, wy + 4, 12, t["low"])
+    s.text(CODE, "deep web", x0, dy + 4, 12, t["low"])
+    for i in range(4):
+        ax = PX + 122 + i * 80
+        flow = f"M{ax-15} {wy-10}L{ax-3} {ay+8}M{ax+15} {dy-13}V{wy-6}L{ax+3} {ay+8}M{ax} {ay-9}V{ty+rh*5+2}"
+        s.path(flow, t["dim"], 1.4)
+        s.path(flow, c, 1.8, extra='class="fl" stroke-dasharray="4 10" stroke-linecap="round"')
+        s.rect(ax - 23, wy - 10, 16, 20, 2, t["bg"], t["low"])
+        s.path(f"M{ax-19} {wy-4}h8m-8 4h8m-8 4h5", t["low"], 1)
+        s.path(f"M{ax+5} {dy-9}v18a10 4 0 0 0 20 0v-18", t["low"], 1, t["bg"])
+        s(f'<ellipse cx="{ax+15}" cy="{dy-9}" rx="10" ry="4" fill="{t["bg"]}" stroke="{t["low"]}"/>')
+        s.diamond(ax, ay, 9, LOGO["gold"], t["panel"], 2)
+    s.text(CODE, "agents", x0, ay + 4, 12, t["low"])
+    s.css.append(".fl{animation:fl 1.8s linear infinite}@keyframes fl{to{stroke-dashoffset:-28}}")
+    s.save("bingooo")
+
+
+# ------------------------------------------------------------------ Visual SimNet
+
+def simnet(t):
+    h = 384
+    s, c = card(t, "slate", h, "Visual SimNet", "Petri net simulator · 1994", "SimNet paper, EMISA Forum 1994",
+                "A stochastic, weighted, colored Petri net editor and simulator, written in Turbo Pascal. Draw a net "
+                "on screen, watch its tokens move, and analyze the states it can reach.",
+                [("1994", "EMISA Forum", "paper"), ("3", "tools: editor,", "simulator, analysis"),
+                 ("DOS", "graphical", "interface")],
+                ["stochastic", "weighted", "colored", "timed"],
+                "", "")
+    # the DOS window, redrawn after version 1.37; it keeps its own colors in both themes
+    gray, dark, red, ink = "#a8a8a8", "#545454", "#a80000", "#101010"
+    x0, y0, w, hh = PX, PY, PW, h - 40
+    s.defs.append(f'<clipPath id="win"><rect x="{x0}" y="{y0}" width="{w}" height="{hh}" rx="8"/></clipPath>')
+    s('<g clip-path="url(#win)">')
+    s.rect(x0, y0, w, hh, 0, gray)
+    s.rect(x0 + 8, y0 + 6, 42, 19, 0, "#000000")
+    x = x0 + 14
+    for i, q in enumerate(("File", "Test", "Solve", "Options", "Help")):
+        x += s.text(CODEB, q, x, y0 + 20, 12, "#ffffff" if i == 0 else ink) + 14
+    s.text(CODEB, "Visual SimNet 1.37", x0 + w - 10, y0 + 20, 12, red, "r")
+    bx, by, bw, bh = x0 + 36, y0 + 31, w - 44, hh - 64
+    s.rect(bx, by, bw, bh, 0, "#fcfcfc", dark)
+    grid = "".join(f"M{bx+24+i*32} {by}V{by+bh}" for i in range(11)) + "".join(f"M{bx} {by+24+i*32}H{bx+bw}" for i in range(8))
+    s.path(grid, "#9a9a9a", 1, extra='stroke-dasharray="1 5"')
+    for i in range(6):  # tool bar
+        y = by + i * 33
+        s.rect(x0 + 5, y, 26, 28, 0, "#b8b8b8", dark)
+        s.path(f"M{x0+6} {y+27}V{y+1}H{x0+30}", "#ececec", 1)
+        mx, my = x0 + 18, y + 14
+        s([f'<path d="M{mx-5} {my-8}v14l4-4 3 6 2-1-3-6h5z" fill="#fff" stroke="{ink}"/>',
+           f'<circle cx="{mx}" cy="{my}" r="7" fill="none" stroke="{ink}" stroke-width="1.3"/>',
+           f'<rect x="{mx-7}" y="{my-7}" width="14" height="14" fill="none" stroke="{ink}" stroke-width="1.3"/>',
+           f'<path d="M{mx-7} {my+7}l14-14" stroke="{ink}" stroke-width="1.3"/>',
+           f'<circle cx="{mx}" cy="{my}" r="3" fill="{ink}"/>',
+           f'<path d="M{mx-6} {my-5}h12m-6 0v12" stroke="{ink}" stroke-width="1.6"/>'][i])
+    sy = y0 + hh - 25  # status bar
+    s.text(CODEB, "queue.sim", x0 + 12, sy + 13, 12, red)
+    s.text(CODE, "stochastic · colored · timed", x0 + w - 12, sy + 13, 12, ink, "r")
+    # a server with a queue: one job token, one "idle" token
+    X = [bx + 32 + i * 50.3 for i in range(7)]
+    ly, iy = by + 96, by + 196
+    places = {"Jobs": (X[0], ly), "Queue": (X[2], ly), "Busy": (X[4], ly), "Done": (X[6], ly), "Idle": (X[4], iy)}
+    trans = {"Arrive": (X[1], ly), "Start": (X[3], ly), "Finish": (X[5], ly)}
+    s.defs.append(f'<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
+                  f'<path d="M0 .5L8 4 0 7.5z" fill="{red}"/></marker>')
+    for i in range(6):
+        s.path(f"M{r(X[i]+11)} {ly}H{r(X[i+1]-12)}", ink, 1.3, extra='marker-end="url(#ar)"')
+    s.path(f"M{r(X[5])} {ly+11}V{iy}H{r(X[4]+13)}", ink, 1.3, extra='marker-end="url(#ar)"')
+    s.path(f"M{r(X[4]-12)} {iy}H{r(X[3])}V{ly+13}", ink, 1.3, extra='marker-end="url(#ar)"')
+    for name, (x, y) in places.items():
+        s(f'<circle cx="{r(x)}" cy="{y}" r="11" fill="{gray}" stroke="{ink}" stroke-width="1.3"/>')
+        s.text(CODEB, name, x, y + 28, 12, ink, "m")
+    for i, (name, (x, y)) in enumerate(trans.items()):
+        s.rect(x - 11, y - 11, 22, 22, 0, gray, ink, 'stroke-width="1.3"')
+        s.rect(x - 11, y - 11, 22, 22, 0, red, ink, f'stroke-width="1.3" class="t{i}"' + ("" if i == 0 else ' opacity="0"'))
+        s.text(CODEB, name, x, y - 20, 12, ink, "m")
+    # token game: the still image shows the initial marking
+    s(f'<circle class="job" cx="{r(X[0])}" cy="{ly}" r="5.5" fill="#f79b22" stroke="{ink}"/>')
+    s(f'<circle class="idle" cx="{r(X[4])}" cy="{iy}" r="5.5" fill="#0d7fc2" stroke="{ink}"/>')
+    s("</g>")
+    s.rect(x0, y0, w, hh, 8, "none", t["line"])
+    T = lambda dx, dy=0: f"transform:translate({r(dx)}px,{r(dy)}px)"
+    g = 50.3
+    s.css.append(
+        ".job{animation:job 9s ease-in-out infinite}.idle{animation:idle 9s ease-in-out infinite}"
+        f"@keyframes job{{0%,8%{{{T(0)}}}13%{{{T(g)}}}18%,32%{{{T(2*g)}}}37%{{{T(3*g)}}}42%,60%{{{T(4*g)}}}"
+        f"65%{{{T(5*g)}}}70%,95%{{{T(6*g)};opacity:1}}97%{{{T(6*g)};opacity:0}}98%{{{T(0)};opacity:0}}100%{{{T(0)};opacity:1}}}}"
+        # taken from Idle when Start fires, returned when Finish fires
+        f"@keyframes idle{{0%,29%{{{T(0)};opacity:1}}33%{{{T(-g)};opacity:1}}37%{{{T(-g,ly-iy)};opacity:1}}"
+        f"38%{{{T(-g,ly-iy)};opacity:0}}64%{{{T(g,ly-iy)};opacity:0}}65%{{{T(g,ly-iy)};opacity:1}}"
+        f"69%{{{T(g)};opacity:1}}73%,100%{{{T(0)};opacity:1}}}}")
+    for i, (a, b) in enumerate(((0, 14), (18, 38), (42, 66))):  # red = enabled
+        pre = "" if a == 0 else f"0%,{a-.1}%{{opacity:0}}"
+        s.css.append(f".t{i}{{animation:t{i} 9s linear infinite}}@keyframes t{i}{{{pre}{a}%,{b}%{{opacity:1}}{b+.1}%,"
+                     + ("98%{opacity:0}100%{opacity:1}}" if a == 0 else "100%{opacity:0}}"))
+    s.save("visual-simnet")
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     for theme in (DARK, LIGHT):
-        for draw in (banner, seekstorm, saas, symspell, trie, faroo):
+        for draw in (banner, seekstorm, saas, symspell, trie, segmentation, faroo, bingooo, simnet):
             draw(theme)
     print("wrote", len(list(ASSETS.glob("*.svg"))), "files to", ASSETS)
